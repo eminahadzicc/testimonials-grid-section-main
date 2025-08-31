@@ -22,11 +22,141 @@ $typography: (
   font-weight: nth($props, 2);
   line-height: nth($props, 3);
   letter-spacing: 0;
-  color: $grey500;
+  margin: 0px;
 }
-    
+  
+* {
+  font-family: "Barlow Semi Condensed", sans-serif;
+}
 
-    
+body {
+  margin: 0px;
+  padding: 0px;
+  background-color: $grey100;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  padding-left: 280px;
+  padding-right: 280px;
+  padding-top: 180px;
+  padding-bottom: 180px;;
+}
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 1fr, 1fr;
+  gap: 24px;
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-radius: 8px;
+      padding: 32px;
+      height: auto;
+      box-shadow: 0 12px 15px rgba(0, 0, 0, 0.313);
+    }
+
+    .purple {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      background-color: $purple500;
+      position: relative;
+      background-image: url("../images/bg-pattern-quotation.svg");
+      background-repeat: no-repeat;
+      background-position: right 16px top; 
+      background-size: 64px auto;
+
+      .name, h2 {
+        color: $white;
+      }
+      .title, h3 {
+        color: $purple50;
+      }
+    }
+
+    .grey {
+      background-color: $grey400;
+
+      .name, h2 {
+        color: $white;
+      }
+      .title, h3 {
+        color: $grey100;
+      }
+    }
+
+    .blue {
+      grid-column: 2 / 4;
+      grid-row: 2;
+      background-color: $darkblue;
+
+      .name, .title {
+        color: $white;
+      }
+      h2 {
+        color: $grey200;
+      }
+      h3 {
+        color: $grey100;
+      }
+    }
+
+    .whitesmall, .whitebig {
+      background-color: $white;
+
+      .name, h2 {
+        color: $grey500;
+      }
+      
+      .title, h3 {
+        color: $grey400;
+      }
+    }
+
+    .whitebig {
+      grid-column: 4;
+      grid-row: 1 / 3;
+    }
+
+    .name {
+      @include apply-type("preset2");
+    }
+
+    .title {
+      @include apply-type("preset4");
+    }
+
+    h2 {
+      @include apply-type("preset1");
+    }
+
+    h3 {
+      @include apply-type("preset3");
+    }
+  }
+
+  .writer {
+    display: flex;
+    gap: 16px;
+
+    img {
+      height: 28px;
+      width: 28px;
+      border-radius: 100%;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+  }
+
     
     
     
