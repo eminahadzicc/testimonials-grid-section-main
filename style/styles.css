@@ -40,8 +40,8 @@ main {
   position: relative;
   background-image: url("../images/bg-pattern-quotation.svg");
   background-repeat: no-repeat;
-  background-position: right 16px top;
-  background-size: 64px auto;
+  background-position: right 90px top;
+  background-size: 100px auto;
 }
 .testimonials .purple .name, .testimonials .purple h2 {
   color: hsl(0, 0%, 100%);
@@ -136,4 +136,43 @@ main {
 
 .attribution a {
   color: hsl(228, 45%, 44%);
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  main {
+    padding-left: 32px;
+    padding-right: 32px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .testimonials .purple,
+  .testimonials .blue,
+  .testimonials .whitebig {
+    grid-column: 1/3;
+    grid-row: auto !important;
+  }
+}
+@media (max-width: 767px) {
+  main {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .testimonials {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .testimonials .card,
+  .testimonials .purple,
+  .testimonials .blue,
+  .testimonials .whitebig {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
 }/*# sourceMappingURL=styles.css.map */
